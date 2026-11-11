@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Maurice Techhulp | Computerhulp Dommelen & Valkenswaard</title>
-    <link rel="icon" type="image/png" href="favicon.ico.png?v=2">
+    <link rel="icon" type="image/png" href="logo.png?v=2">
     
     <!-- PWA Manifest & Kleur -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#007aff">
-    <link rel="apple-touch-icon" href="favicon.ico.png">
+    <meta name="theme-color" content="#1F4E79">
+    <link rel="apple-touch-icon" href="logo.png">
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JBMD6M6F00"></script>
@@ -22,9 +22,10 @@
     
     <style>
         :root { 
-            --primary: #0066cc; 
-            --primary-dark: #004c99;
-            --primary-light: #eef6ff;
+            --primary: #1F4E79; 
+            --primary-dark: #143552;
+            --primary-light: #eef5fb;
+            --accent: #2E75B6;
             --bg: #f8f9fa; 
             --card-bg: #ffffff;
             --text: #222222; 
@@ -44,40 +45,42 @@
             color: var(--text); 
             margin: 0; 
             line-height: 1.6; 
-            padding-bottom: 80px; 
+            padding-bottom: 90px; 
         }
 
         /* Top Navigatiebalk */
         .navbar {
             background: #ffffff;
             border-bottom: 1px solid var(--border);
-            padding: 15px 30px;
+            padding: 12px 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
             flex-wrap: wrap;
             gap: 10px;
         }
         .nav-brand {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             font-weight: 800;
             font-size: 1.2em;
-            color: var(--text-heading);
+            color: var(--primary);
             text-decoration: none;
+            letter-spacing: -0.3px;
         }
         .nav-brand img {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
             object-fit: cover;
             display: block;
             flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
         }
         .nav-links {
             display: flex;
@@ -95,25 +98,25 @@
             transition: color 0.2s;
         }
         .nav-links a:hover {
-            color: var(--primary);
+            color: var(--accent);
         }
         .nav-cta {
             background: var(--primary);
             color: white !important;
-            padding: 8px 16px;
+            padding: 9px 18px;
             border-radius: 20px;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.9em;
-            transition: opacity 0.2s;
+            transition: opacity 0.2s, background-color 0.2s;
         }
         .nav-cta:hover {
-            opacity: 0.9;
+            background: var(--primary-dark);
         }
 
         /* Hero Banner */
         .hero {
-            background: linear-gradient(rgba(0, 51, 102, 0.92), rgba(0, 31, 63, 0.95)), url('werkplek.jpg') no-repeat center center/cover;
+            background: linear-gradient(rgba(20, 53, 82, 0.94), rgba(15, 34, 53, 0.97)), url('werkplek.jpg') no-repeat center center/cover;
             color: white;
             padding: 85px 20px;
             text-align: center;
@@ -128,7 +131,7 @@
         }
         .hero p {
             margin: 15px auto 25px auto;
-            max-width: 620px;
+            max-width: 640px;
             font-size: 1.2em;
             color: #f0f0f0;
             line-height: 1.5;
@@ -186,7 +189,7 @@
         }
         .feature-card:hover {
             transform: translateY(-4px);
-            border-color: var(--primary);
+            border-color: var(--accent);
         }
         .feature-icon {
             font-size: 2.2em;
@@ -218,7 +221,7 @@
         /* Pechhulp Assistent */
         .ai-card {
             border: 2px solid var(--primary);
-            background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
+            background: linear-gradient(180deg, #ffffff 0%, #f4f8fc 100%);
         }
         .ai-badge {
             display: inline-block;
@@ -229,7 +232,7 @@
             padding: 5px 12px;
             border-radius: 20px;
             margin-bottom: 10px;
-            border: 1px solid #cce3ff;
+            border: 1px solid #cce0f2;
         }
         .ai-options-grid {
             display: grid;
@@ -258,10 +261,10 @@
             font-size: 1.8em;
         }
         .ai-option-btn:hover, .ai-option-btn.active {
-            border-color: var(--primary);
+            border-color: var(--accent);
             background: var(--primary-light);
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.12);
+            box-shadow: 0 4px 12px rgba(31, 78, 121, 0.15);
         }
         .ai-sub-options {
             display: none;
@@ -297,11 +300,10 @@
         }
         .ai-advice-box h3 {
             margin: 0 0 10px 0;
-            color: var(--primary-dark);
+            color: var(--primary);
             font-size: 1.2em;
         }
 
-        /* 1. Visuele Hulp (Screenshot / Foto Upload) Styling */
         .ai-photo-upload-box {
             background: #f0f7ff;
             border: 2px dashed #bcdcff;
@@ -382,8 +384,8 @@
         }
         .ai-textarea:focus {
             outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.15);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(46, 117, 182, 0.2);
         }
         .ai-action-buttons {
             display: flex;
@@ -421,7 +423,7 @@
             color: #ffffff;
         }
 
-        /* 4. Handige Tips & Trucs (Kennisbank) Styling */
+        /* Tips & Trucs */
         .tips-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -441,7 +443,7 @@
         }
         .tip-card:hover {
             transform: translateY(-3px);
-            border-color: var(--primary);
+            border-color: var(--accent);
             box-shadow: 0 8px 25px rgba(0,0,0,0.08);
         }
         .tip-icon {
@@ -463,7 +465,7 @@
         .tip-toggle-btn {
             background: var(--primary-light);
             color: var(--primary);
-            border: 1px solid #cce3ff;
+            border: 1px solid #cce0f2;
             border-radius: 20px;
             padding: 8px 14px;
             font-weight: 700;
@@ -475,7 +477,7 @@
             font-family: inherit;
         }
         .tip-toggle-btn:hover {
-            background: #e0eeff;
+            background: #e2eef9;
         }
         .tip-content {
             display: none;
@@ -496,7 +498,7 @@
         .tip-help-link {
             display: inline-block;
             margin-top: 8px;
-            color: var(--primary);
+            color: var(--accent);
             font-weight: 700;
             text-decoration: none;
             font-size: 0.92em;
@@ -505,7 +507,7 @@
             text-decoration: underline;
         }
 
-        /* 2. Tarieven & Voorrijkosten Rekentool Styling */
+        /* Rekentool */
         .calculator-box {
             background: #ffffff;
             border: 2px solid #e1e4e8;
@@ -537,7 +539,7 @@
         }
         .calc-select:focus {
             outline: none;
-            border-color: var(--primary);
+            border-color: var(--accent);
         }
         .calc-slider {
             width: 100%;
@@ -546,7 +548,7 @@
             background: #dde5ed;
             outline: none;
             cursor: pointer;
-            accent-color: var(--primary);
+            accent-color: var(--accent);
             margin: 10px 0;
         }
         .calc-time-chips {
@@ -574,7 +576,7 @@
         }
         .calc-result-box {
             background: var(--primary-light);
-            border: 2px solid #cce3ff;
+            border: 2px solid #cce0f2;
             border-radius: 14px;
             padding: 20px;
             margin-top: 20px;
@@ -588,9 +590,9 @@
             letter-spacing: 0.5px;
         }
         .calc-result-amount {
-            font-size: 3em;
+            font-size: 3.2em;
             font-weight: 800;
-            color: var(--primary-dark);
+            color: var(--primary);
             margin: 4px 0;
             letter-spacing: -1px;
         }
@@ -611,7 +613,7 @@
             border: 1px solid #c8e6c9;
         }
 
-        /* 3. Direct een Afspraak Prikken Styling */
+        /* Afspraak Module */
         .booking-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -638,7 +640,7 @@
         }
         .booking-input:focus {
             outline: none;
-            border-color: var(--primary);
+            border-color: var(--accent);
         }
         .booking-slots {
             display: grid;
@@ -667,12 +669,12 @@
             display: block;
         }
         .slot-btn:hover, .slot-btn.active {
-            border-color: var(--primary);
+            border-color: var(--accent);
             background: var(--primary-light);
-            color: var(--primary-dark);
+            color: var(--primary);
         }
         .slot-btn.active small {
-            color: var(--primary-dark);
+            color: var(--primary);
             font-weight: 600;
         }
         .booking-type-options {
@@ -706,8 +708,8 @@
             line-height: 1.4;
         }
         .booking-summary-box {
-            background: #f4f9ff;
-            border: 2px solid #cce3ff;
+            background: #f4f8fc;
+            border: 2px solid #cce0f2;
             border-radius: 14px;
             padding: 20px;
             margin-top: 15px;
@@ -764,18 +766,102 @@
 
         footer {
             text-align: center; 
-            padding: 40px 20px; 
+            padding: 40px 20px 20px 20px; 
             color: #666; 
             font-size: 0.9em; 
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+        footer a {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* --- BLIJVEND ZWEVENDE CONTACTKNOPPEN --- */
+        /* WhatsApp Rechtsonder */
+        #maurice-whatsapp-wrapper {
+            position: fixed; 
+            bottom: 25px; 
+            right: 25px; 
+            z-index: 9999; 
+            display: flex; 
+            align-items: center; 
+            font-family: inherit;
+        }
+        .wa-tooltip {
+            background: white; 
+            color: #222; 
+            padding: 9px 15px; 
+            border-radius: 20px; 
+            border: 1px solid var(--border); 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15); 
+            margin-right: 12px; 
+            font-size: 14px; 
+            font-weight: 700;
+        }
+        .wa-btn-circle {
+            background-color: var(--whatsapp); 
+            width: 62px; 
+            height: 62px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3); 
+            transition: transform 0.2s ease;
+            text-decoration: none;
+        }
+        .wa-btn-circle:hover {
+            transform: scale(1.08);
+        }
+
+        /* Telefoon & Mail Zwevend Linksonder */
+        #maurice-quick-actions {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 9999;
+            display: flex;
+            gap: 10px;
+        }
+        .quick-action-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            transition: transform 0.2s;
+        }
+        .quick-action-btn:hover {
+            transform: scale(1.08);
+        }
+        .btn-call-floating {
+            background-color: var(--primary);
+        }
+        .btn-mail-floating {
+            background-color: var(--accent);
+        }
+        
+        @media (max-width: 600px) {
+            .wa-tooltip { display: none; }
+            #maurice-whatsapp-wrapper { bottom: 15px; right: 15px; }
+            #maurice-quick-actions { bottom: 15px; left: 15px; }
+            .wa-btn-circle { width: 54px; height: 54px; }
+            .quick-action-btn { width: 46px; height: 46px; font-size: 19px; }
         }
     </style>
 </head>
 <body>
 
-<!-- Top Navigatiebalk -->
+<!-- Top Navigatiebalk met MT Logo -->
 <nav class="navbar">
     <a href="#" class="nav-brand">
-        <img src="maurice.jpg" alt="Maurice">
+        <img src="logo.png" alt="Maurice Techhulp Logo">
         <span>Maurice Techhulp</span>
     </a>
     <ul class="nav-links">
@@ -792,7 +878,7 @@
 <!-- Hero Banner -->
 <section class="hero">
     <h1>Persoonlijke Computerhulp</h1>
-    <p>Ervaren & betrouwbare ondersteuning bij al uw pc-, laptop-, Mac- en telefoonzaken in Dommelen, Valkenswaard en Borkel en Schaft.</p>
+    <p>Ervaren & betrouwbare ondersteuning bij al uw pc-, laptop-, Mac-, tablet- en telefoonzaken in Dommelen, Valkenswaard en Borkel en Schaft.</p>
     <div class="hero-buttons">
         <a href="https://wa.me/31620300908?text=Hoi%20Maurice,%20ik%20heb%20hulp%20nodig!" target="_blank" class="hero-btn">Direct Contact via WhatsApp</a>
         <a href="#pechhulp" class="hero-btn secondary">✨ Start Digitale Pechhulp</a>
@@ -811,21 +897,21 @@
         <div class="feature-card">
             <span class="feature-icon">📱</span>
             <div class="feature-title">Mobiel & Tablet</div>
-            <p class="feature-desc">Hulp bij iPhone, Android, apps en instellingen.</p>
+            <p class="feature-desc">Geduldige uitleg bij iPad, Android, apps en instellingen.</p>
         </div>
         <div class="feature-card">
             <span class="feature-icon">🖥️</span>
             <div class="feature-title">Op Afstand</div>
-            <p class="feature-desc">Veilig meekijken via TeamViewer voor snelle oplossingen.</p>
+            <p class="feature-desc">Veilig meekijken via TeamViewer voor directe oplossingen.</p>
         </div>
         <div class="feature-card">
             <span class="feature-icon">🚀</span>
-            <div class="feature-title">Snelservice</div>
-            <p class="feature-desc">Aan huis in Dommelen, Valkenswaard en Borkel en Schaft.</p>
+            <div class="feature-title">Aan Huis</div>
+            <p class="feature-desc">Snel op de scooter bij u in Dommelen, Valkenswaard en Borkel.</p>
         </div>
     </div>
 
-    <!-- Slimme Digitale Pechhulp Assistent (100% gratis client-side) -->
+    <!-- Slimme Digitale Pechhulp Assistent (100% client-side) -->
     <div class="card ai-card" id="pechhulp">
         <span class="ai-badge">✨ Direct Eerste Hulp & Diagnose</span>
         <h2>Waar kan ik u vandaag mee helpen? 🛠️</h2>
@@ -868,7 +954,7 @@
             <p style="margin: 0; font-size: 0.95em; color: #555;"><strong>Is het hiermee nog niet opgelost?</strong> Geen zorgen! Hieronder staat uw probleem alvast klaar om met één klik naar mij te sturen via WhatsApp of E-mail.</p>
         </div>
 
-        <!-- 1. Visuele Hulp: Foto / Screenshot van foutmelding toevoegen -->
+        <!-- Visuele Hulp: Foto / Screenshot van foutmelding toevoegen -->
         <div class="ai-photo-upload-box">
             <div class="ai-photo-header">
                 <span class="ai-photo-icon">📸</span>
@@ -890,7 +976,7 @@
             <div id="ai-photo-preview-container" style="display:none; margin-top: 14px; text-align: left; background: white; padding: 12px; border-radius: 10px; border: 1px solid var(--border);">
                 <img id="ai-photo-preview" src="" alt="Screenshot preview" style="max-height: 180px; max-width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; margin-bottom: 8px;">
                 <span style="font-size: 0.88em; color: var(--success); font-weight: 700;">
-                    ✓ Foto klaar! Klik hieronder op WhatsApp of E-mail; u kunt deze afbeelding dan direct als bijlage (📎) toevoegen aan uw bericht.
+                    ✓ Foto klaar! Klik hieronder op WhatsApp of E-mail; u kunt deze afbeelding direct meesturen als bijlage.
                 </span>
             </div>
         </div>
@@ -913,25 +999,24 @@
         </div>
     </div>
     
-    <!-- 4. Handige Tips & Trucs (Kennisbank) -->
+    <!-- Handige Tips & Trucs (Kennisbank) -->
     <div class="card" id="tips">
         <span class="ai-badge" style="background: #e8f5e9; color: var(--success); border-color: #c8e6c9;">💡 Zelf proberen & Direct advies</span>
         <h2>Handige Tips & Trucs van Maurice 💻</h2>
         <p style="margin-bottom: 20px;">Soms is een digitaal probleem al met een paar gerichte stappen opgelost. Bekijk hieronder mijn meest gevraagde tips en praktische stappenplannen:</p>
         
         <div class="tips-grid">
-            <!-- Tip 1 -->
             <div class="tip-card">
                 <div>
                     <div class="tip-icon">🚀</div>
                     <h3 class="tip-title">Trage pc of laptop opschonen</h3>
-                    <p class="tip-desc">Duurt het opstarten lang of reageren programma's en vensters traag?</p>
+                    <p class="tip-desc">Duurt het opstarten lang of reageren vensters traag?</p>
                 </div>
                 <div>
                     <button type="button" class="tip-toggle-btn" onclick="toggleTip(this)">Bekijk stappenplan ▾</button>
                     <div class="tip-content">
                         <ol>
-                            <li><strong>Echt opnieuw opstarten:</strong> Klik op Start -> Aan/uit -> <em>Opnieuw opstarten</em> (niet Afsluiten). Dit leegt het werkgeheugen grondig.</li>
+                            <li><strong>Echt opnieuw opstarten:</strong> Klik op Start -> Aan/uit -> <em>Opnieuw opstarten</em>. Dit leegt het werkgeheugen grondig.</li>
                             <li><strong>Opstartprogramma's uitzetten:</strong> Druk op Ctrl+Shift+Esc (Taakbeheer) en schakel programma's uit die niet automatisch hoeven te starten.</li>
                             <li><strong>Schijfopruiming draaien:</strong> Typ 'Schijfopruiming' in uw zoekbalk en wis tijdelijke bestanden om schijfruimte vrij te maken.</li>
                         </ol>
@@ -940,18 +1025,17 @@
                 </div>
             </div>
             
-            <!-- Tip 2 -->
             <div class="tip-card">
                 <div>
                     <div class="tip-icon">📶</div>
                     <h3 class="tip-title">Wifi-bereik in huis versterken</h3>
-                    <p class="tip-desc">Valt het internet regelmatig weg op zolder, in de tuin of tijdens videobellen?</p>
+                    <p class="tip-desc">Valt het internet regelmatig weg op zolder of in de tuin?</p>
                 </div>
                 <div>
                     <button type="button" class="tip-toggle-btn" onclick="toggleTip(this)">Bekijk stappenplan ▾</button>
                     <div class="tip-content">
                         <ol>
-                            <li><strong>Vrije plek voor het modem:</strong> Plaats het modem niet op de grond, in een metalen kast of achter een dikke bank.</li>
+                            <li><strong>Vrije plek voor het modem:</strong> Plaats het modem niet op de grond of in een afgesloten metalen kast.</li>
                             <li><strong>Kort herstarten:</strong> Haal de stekker van het modem 30 seconden uit het stopcontact; het apparaat kiest daarna het rustigste wifi-kanaal.</li>
                             <li><strong>Kies Mesh in plaats van extenders:</strong> Eenvoudige stopcontact-versterkers halveren vaak uw snelheid; een modern mesh-systeem zorgt overal voor stabiel internet.</li>
                         </ol>
@@ -960,40 +1044,38 @@
                 </div>
             </div>
 
-            <!-- Tip 3 -->
             <div class="tip-card">
                 <div>
                     <div class="tip-icon">🛡️</div>
                     <h3 class="tip-title">Veilig omgaan met pop-ups & mail</h3>
-                    <p class="tip-desc">Krijgt u een paniekerige waarschuwing of een verdachte e-mail over uw bank of DigiD?</p>
+                    <p class="tip-desc">Krijgt u een paniekerige melding over een virus of DigiD?</p>
                 </div>
                 <div>
                     <button type="button" class="tip-toggle-btn" onclick="toggleTip(this)">Bekijk stappenplan ▾</button>
                     <div class="tip-content">
                         <ol>
                             <li><strong>Nooit het nummer bellen:</strong> Bel nooit een telefoonnummer dat zomaar in een rood pop-upscherm verschijnt.</li>
-                            <li><strong>Venster veilig sluiten:</strong> Druk op Alt + F4 (of Cmd + W op Mac) om de browser direct af te sluiten zonder op de link te klikken.</li>
-                            <li><strong>Controleer de afzender:</strong> Banken, MijnOverheid en politie sturen nooit links waarin gevraagd wordt om uw pincode of wachtwoord in te vullen.</li>
+                            <li><strong>Venster veilig sluiten:</strong> Druk op Alt + F4 (of Cmd + W op Mac) om de browser direct af te sluiten zonder te klikken.</li>
+                            <li><strong>Controleer de afzender:</strong> Banken en overheden vragen nooit per mail of sms om uw wachtwoord of pincode.</li>
                         </ol>
                         <a href="#pechhulp" class="tip-help-link" onclick="prefillHelp('pc', 'Ik heb een verdachte melding gezien en wil graag een veiligheidscontrole.')">Twijfelt u? Laat Maurice meekijken →</a>
                     </div>
                 </div>
             </div>
 
-            <!-- Tip 4 -->
             <div class="tip-card">
                 <div>
                     <div class="tip-icon">📱</div>
                     <h3 class="tip-title">Opslag & batterij van telefoon</h3>
-                    <p class="tip-desc">Zit het geheugen van uw iPhone of Android snel vol of is de batterij 's middags al leeg?</p>
+                    <p class="tip-desc">Zit het geheugen van uw iPhone of Android snel vol?</p>
                 </div>
                 <div>
                     <button type="button" class="tip-toggle-btn" onclick="toggleTip(this)">Bekijk stappenplan ▾</button>
                     <div class="tip-content">
                         <ol>
-                            <li><strong>WhatsApp-opslag opruimen:</strong> Ga in WhatsApp naar Instellingen -> Opslag en data -> Beheer opslag. Wis oude filmpjes die veel ruimte innemen.</li>
-                            <li><strong>Ongebruikte apps verwijderen:</strong> Verwijder apps die u niet meer gebruikt; dit stopt onnodige achtergrondprocessen.</li>
-                            <li><strong>Schermhelderheid:</strong> Zet automatische helderheid aan; het scherm is verreweg de grootste stroomverbruiker.</li>
+                            <li><strong>WhatsApp-opslag opruimen:</strong> Ga in WhatsApp naar Instellingen -> Opslag en data -> Beheer opslag en wis oude doorgestuurde video's.</li>
+                            <li><strong>Ongebruikte apps verwijderen:</strong> Verwijder apps die u niet meer gebruikt om achtergrondprocessen te stoppen.</li>
+                            <li><strong>Schermhelderheid:</strong> Zet automatische helderheid aan; het scherm verbruikt de meeste stroom.</li>
                         </ol>
                         <a href="#pechhulp" class="tip-help-link" onclick="prefillHelp('mobiel', 'Mijn telefoon zit vol of werkt traag. Kunt u helpen met opschonen?')">Toch hulp nodig? Vraag Maurice →</a>
                     </div>
@@ -1002,17 +1084,17 @@
         </div>
     </div>
 
-    <!-- Nieuwste Blogartikel Uitgelicht op Homepage -->
+    <!-- Blog Uitgelicht -->
     <div class="card" style="border: 2px solid var(--primary); background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
             <span class="ai-badge" style="background: #fff3e0; color: #e65100; border-color: #ffe0b2; margin: 0;">⚠️ Nieuw op het blog</span>
-            <span style="font-size: 0.88em; color: #777;">📅 30 oktober 2026 om 09:00 uur</span>
+            <span style="font-size: 0.88em; color: #777;">📅 30 oktober 2026</span>
         </div>
         <h3 style="margin: 0 0 10px 0; font-size: 1.35em; color: var(--text-heading);">
             "Uw pakket ligt vast bij het sorteercentrum": Trap niet in valse sms'jes van 'PostNL' of 'DHL'
         </h3>
         <p style="margin-bottom: 16px; color: var(--text); font-size: 0.98em; line-height: 1.6;">
-            Krijgt u wel eens een sms over een zogenaamd 'vastgehouden pakket' of openstaande verzendkosten met een betaallink? Pas op: dit is in 99% van de gevallen pure oplichting (smishing). Bekijk de handige vuistregels en de gouden stelregel om uzelf te beschermen.
+            Krijgt u wel eens een sms over een zogenaamd 'vastgehouden pakket' of openstaande verzendkosten met een betaallink? Pas op: dit is in 99% van de gevallen pure oplichting (smishing). Bekijk de praktische tips om uzelf te beschermen.
         </p>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
             <a href="blog.html?v=3010" style="background: var(--primary); color: white; padding: 10px 22px; border-radius: 25px; text-decoration: none; font-weight: 700; font-size: 0.95em; display: inline-flex; align-items: center; gap: 6px;">
@@ -1029,8 +1111,8 @@
         <img src="maurice.jpg" alt="Maurice Hollink" class="profile-overlap">
         <div class="about-content">
             <h2>Over Maurice Techhulp 👋</h2>
-            <p>Mijn naam is <strong>Maurice Hollink</strong> en techniek is mijn passie. Of het nu gaat om een trage computer, een haperende telefoon of hulp bij uw Mac mini: ik help u graag weer op weg.</p>
-            <p style="margin: 0;">Als vrijwilliger in de bibliotheek van Valkenswaard help ik wekelijks mensen met hun digitale vragen. Ik leg techniek graag rustig en in begrijpelijke taal uit.</p>
+            <p>Mijn naam is <strong>Maurice Hollink</strong> en techniek is mijn passie. Of het nu gaat om een trage computer, een haperende telefoon, wifi-problemen of hulp bij uw Mac mini: ik help u graag weer op weg.</p>
+            <p style="margin: 0;">Als vrijwilliger in de bibliotheek van Valkenswaard help ik wekelijks mensen met hun digitale vragen. Ik leg techniek graag rustig, geduldig en in begrijpelijke taal uit.</p>
         </div>
     </div>
 
@@ -1038,7 +1120,7 @@
     <div class="card" id="diensten">
         <h2>Praktische informatie & Hulp aan huis 💡</h2>
         <p><strong>Komt u ook aan huis?</strong><br>
-        Zeker! Ik kom graag bij u langs in <strong>Dommelen, Valkenswaard en Borkel en Schaft</strong>. Geen voorrijkosten in Dommelen.</p>
+        Zeker! Ik kom graag bij u langs op de scooter in <strong>Dommelen, Valkenswaard en Borkel en Schaft</strong>. Geen voorrijkosten in Dommelen.</p>
         
         <p style="margin-top: 15px;"><strong>Wat als het probleem niet wordt opgelost?</strong><br>
         Ik werk eerlijk: als ik het probleem niet kan verhelpen, betaalt u uiteraard <strong>niets</strong> voor de reparatie (No cure, no pay).</p>
@@ -1053,15 +1135,16 @@
         </div>
     </div>
 
-    <!-- 2. Tarieven & Voorrijkosten Rekentool -->
+    <!-- Tarieven & Rekentool -->
     <div class="card" id="tarieven" style="text-align: center;">
         <h2>Mijn Tarieven & Voorrijkosten Rekentool 💶</h2>
         <div class="price-badge">€ 11,25</div>
-        <p style="margin: 0; color: #666; font-size: 1.1em; font-weight: 600;">per kwartier (incl. BTW)</p>
+        <p style="margin: 0; color: #666; font-size: 1.1em; font-weight: 600;">per kwartier (€ 45,- per uur)</p>
+        <p style="margin: 5px 0 0 0; color: #777; font-size: 0.9em; font-style: italic;">Vrijgesteld van btw (KOR-regeling)</p>
 
         <!-- Rekentool Box -->
         <div class="calculator-box">
-            <h3 style="margin-top:0; color: var(--primary-dark); font-size: 1.25em;">🧮 Bereken direct vooraf uw kosten:</h3>
+            <h3 style="margin-top:0; color: var(--primary); font-size: 1.25em;">🧮 Bereken direct vooraf uw kosten:</h3>
             <p style="font-size: 0.95em; color: #555; margin-bottom: 18px;">
                 Kies uw locatie en schat de benodigde tijd in. Zo weet u altijd precies waar u aan toe bent:
             </p>
@@ -1078,7 +1161,7 @@
 
             <div class="calc-row" style="margin-top: 18px;">
                 <label class="calc-label" for="calc-time">
-                    2. Verwachte tijdsduur: <span id="calc-time-display" style="color: var(--primary); font-weight: 800;">4 kwartier (1 uur)</span>
+                    2. Verwachte tijdsduur: <span id="calc-time-display" style="color: var(--accent); font-weight: 800;">4 kwartier (1 uur)</span>
                 </label>
                 <input type="range" id="calc-time" min="1" max="8" value="4" step="1" class="calc-slider" oninput="calculateTotal()">
                 <div class="calc-time-chips">
@@ -1092,7 +1175,7 @@
             </div>
 
             <div class="calc-result-box">
-                <div class="calc-result-label">Geschat Totaalbedrag (incl. BTW):</div>
+                <div class="calc-result-label">Geschat Totaalbedrag:</div>
                 <div class="calc-result-amount" id="calc-total-amount">€ 45,00</div>
                 <div class="calc-result-sub" id="calc-breakdown">4 kwartier (€ 45,00) + € 0,00 voorrijkosten (Dommelen)</div>
                 <div class="calc-badge">✓ Eerlijke garantie: lukt het niet om het op te lossen? Dan betaalt u € 0,00!</div>
@@ -1100,25 +1183,23 @@
         </div>
     </div>
 
-    <!-- 3. Direct een Afspraak Prikken -->
+    <!-- Direct een Afspraak Prikken -->
     <div class="card" id="afspraak">
         <span class="ai-badge" style="background: #e3f2fd; color: #0066cc; border-color: #bbdefb;">📅 Direct Plannen</span>
         <h2>Direct een Afspraak Prikken 🗓️</h2>
         <p style="margin-bottom: 20px;">Kies een datum en gewenst dagdeel. Uw keuze wordt direct meegenomen in uw bericht naar Maurice via WhatsApp of E-mail.</p>
 
         <div class="booking-grid">
-            <!-- Datum -->
             <div class="booking-group">
                 <label for="book-date" style="font-weight: 700; display: block; margin-bottom: 6px; color: var(--text-heading);">
                     1. Kies een datum:
                 </label>
                 <input type="date" id="book-date" class="booking-input" onchange="onBookingDateChange()">
                 <div id="tuesday-notice" class="tuesday-alert" style="display:none;">
-                    ℹ️ <strong>Dinsdag bibliotheek-vrijwilligerswerk:</strong> Op dinsdagen ben ik overdag actief als vrijwilliger in de bibliotheek van Valkenswaard (u bent daar ook van harte welkom voor inloop!). Kies voor hulp aan huis liever een andere dag, of overleg even persoonlijk.
+                    ℹ️ <strong>Dinsdag bibliotheek-vrijwilligerswerk:</strong> Op dinsdagen ben ik overdag actief als vrijwilliger in de bibliotheek van Valkenswaard (u bent daar van harte welkom voor de inloop!). Kies voor hulp aan huis bij voorkeur een andere dag.
                 </div>
             </div>
 
-            <!-- Dagdeel -->
             <div class="booking-group">
                 <label style="font-weight: 700; display: block; margin-bottom: 6px; color: var(--text-heading);">
                     2. Kies een gewenst dagdeel:
@@ -1136,7 +1217,6 @@
                 </div>
             </div>
 
-            <!-- Type hulp -->
             <div class="booking-group" style="grid-column: 1 / -1;">
                 <label style="font-weight: 700; display: block; margin-bottom: 6px; color: var(--text-heading);">
                     3. Hoe wilt u geholpen worden?
@@ -1154,9 +1234,8 @@
             </div>
         </div>
 
-        <!-- Afspraak Samenvatting & Knoppen -->
         <div class="booking-summary-box">
-            <div style="font-weight: 700; color: var(--primary-dark); font-size: 1.05em; margin-bottom: 6px;">Uw voorkeursmoment:</div>
+            <div style="font-weight: 700; color: var(--primary); font-size: 1.05em; margin-bottom: 6px;">Uw voorkeursmoment:</div>
             <div id="booking-summary-text" style="font-size: 1.15em; font-weight: 800; color: #111111; margin-bottom: 16px;">
                 Middag (13:00 - 17:00) - Hulp aan huis
             </div>
@@ -1175,7 +1254,7 @@
     <!-- Contact Kaart -->
     <div class="card" id="contact" style="text-align: center;">
         <h2>Klaar om geholpen te worden? 🚀</h2>
-        <p>Neem direct contact op voor een afspraak of vraag:<br><strong style="color: var(--text-heading); font-size: 1.25em;">06-20300908</strong> of <a href="https://mail.google.com/mail/?view=cm&fs=1&to=maurice.hollink@gmail.com" target="_blank" style="color: var(--primary); text-decoration: none;">maurice.hollink@gmail.com</a></p>
+        <p>Neem direct contact op voor een afspraak of vraag:<br><strong style="color: var(--text-heading); font-size: 1.25em;">06-20300908</strong> of <a href="https://mail.google.com/mail/?view=cm&fs=1&to=maurice.hollink@gmail.com" target="_blank" style="color: var(--accent); text-decoration: none;">maurice.hollink@gmail.com</a></p>
        
         <div class="contact-grid">
             <a href="tel:0620300908" style="background-color: var(--primary); color: white;">Bel Maurice direct</a>
@@ -1186,41 +1265,50 @@
 </div>
 
 <footer>
-    <p>&copy; 2026 Maurice Techhulp - Dommelen & Valkenswaard</p>
+    <p>&copy; 2026 Maurice Techhulp • Dommelen (Valkenswaard) • Tel: 06-20300908</p>
+    <p style="font-size: 0.85em; margin-top: 5px;">
+        Kleineondernemersregeling (KOR) van toepassing • <a href="privacy.html">Privacyverklaring</a>
+    </p>
 </footer>
 
-<!-- Blijvend zwevende WhatsApp Knop (#maurice-whatsapp-wrapper) -->
-<div id="maurice-whatsapp-wrapper" style="position:fixed; bottom:30px; right:30px; z-index:9999; display:flex; align-items:center; font-family: sans-serif;">
-    <div style="background: white; color: #333; padding: 10px 16px; border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.15); margin-right: 15px; font-size: 14px; font-weight: bold;">
+<!-- 1. Blijvend zwevende directe belknop en e-mailknop (Linksonder) -->
+<div id="maurice-quick-actions">
+    <a href="tel:0620300908" class="quick-action-btn btn-call-floating" title="Bel Maurice">📞</a>
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=maurice.hollink@gmail.com&su=Vraag%20Maurice%20Techhulp" target="_blank" class="quick-action-btn btn-mail-floating" title="Stuur een E-mail">✉️</a>
+</div>
+
+<!-- 2. Blijvend zwevende WhatsApp Knop (Rechtsonder) -->
+<div id="maurice-whatsapp-wrapper">
+    <div class="wa-tooltip">
         Hulp nodig? App Maurice!
     </div>
     <a href="https://wa.me/31620300908?text=Hoi%20Maurice,%20ik%20heb%20een%20vraag%20voor%20Maurice%20Techhulp!" 
        target="_blank" 
-       style="background-color:#25d366; width:65px; height:65px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow: 0 6px 20px rgba(0,0,0,0.3); transition: transform 0.3s ease;">
-       <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" style="width:35px;" alt="WhatsApp Maurice">
+       class="wa-btn-circle"
+       title="Stuur WhatsApp">
+       <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" style="width:34px;" alt="WhatsApp Maurice">
     </a>
 </div>
 
-<!-- Scripts voor alle slimme interactieve modules (100% lokaal, € 0,00 API-kosten) -->
+<!-- Scripts voor interactieve modules -->
 <script>
-  /* --- Pechhulp Diagnosedata --- */
   const techData = {
     pc: {
       label: "Computer, Laptop of Mac",
       issues: [
         {
           title: "Erg traag of loopt vast",
-          advice: "Herstart uw computer of Mac volledig via het Startmenu (of het Apple-icoontje linksboven -> Herstart). Vaak blijven er op de achtergrond updates hangen die na een herstart zijn opgelost.",
+          advice: "Herstart uw computer of Mac volledig via het Startmenu (of Apple-icoon linksboven -> Herstart). Vaak lossen achtergrondprocessen na een herstart direct op.",
           prefill: "Hoi Maurice, mijn computer/laptop is erg traag of loopt steeds vast. Kun jij mij hiermee helpen?"
         },
         {
           title: "Vreemde melding of virus-twijfel",
-          advice: "Klik nooit op een telefoonnummer of link in een plotselinge pop-up! Sluit het venster (of zet de computer even uit) en maak met uw telefoon een foto van het scherm zodat ik mee kan kijken.",
+          advice: "Klik nooit op een telefoonnummer of link in een plotselinge pop-up! Sluit het venster (Alt+F4 of Cmd+W) en maak een foto van het scherm zodat ik mee kan kijken.",
           prefill: "Hoi Maurice, ik krijg een vreemde melding op mijn scherm en vertrouw het niet helemaal. Kun je meekijken?"
         },
         {
           title: "Updates of programma installeren",
-          advice: "Zorg dat uw laptop aan de oplader ligt voordat u een grote Windows- of macOS-update start. Lukt het inloggen of installeren niet? Dan kijk ik graag even met u mee.",
+          advice: "Zorg dat uw laptop aan de oplader ligt voordat u een grote Windows- of macOS-update start. Lukt het niet? Dan kijk ik graag even met u mee.",
           prefill: "Hoi Maurice, ik heb hulp nodig bij het uitvoeren van updates of het installeren van een programma."
         }
       ]
@@ -1230,12 +1318,12 @@
       issues: [
         {
           title: "Helemaal geen internet",
-          advice: "Haal de stekker van uw internetmodem (het kastje van bijvoorbeeld KPN of Ziggo) 30 seconden uit het stopcontact en steek hem er weer in. Na ongeveer 3 minuten zijn alle lampjes weer groen.",
+          advice: "Haal de stekker van uw internetmodem (KPN of Ziggo) 30 seconden uit het stopcontact en doe hem er weer in. Na circa 3 minuten is alles weer online.",
           prefill: "Hoi Maurice, mijn wifi/internet werkt niet meer. Kun jij mij helpen om dit weer werkend te krijgen?"
         },
         {
           title: "Slecht bereik in huis of tuin",
-          advice: "Staat uw modem in de meterkast of achter een dikke muur? Vaak zorgt een wifi-versterker op de juiste plek direct voor een stabiele verbinding door het hele huis.",
+          advice: "Staat uw modem in de meterkast? Vaak zorgt een access point of mesh-systeem op de juiste plek direct voor een stabiele verbinding door het hele huis.",
           prefill: "Hoi Maurice, mijn wifi-bereik valt steeds weg in huis. Kun je mij helpen met betere wifi?"
         },
         {
@@ -1250,17 +1338,17 @@
       issues: [
         {
           title: "Geheugen vol of traag",
-          advice: "Foto's en filmpjes die u via WhatsApp ontvangt nemen vaak ongemerkt veel ruimte in. We kunnen deze veilig overzetten naar de cloud of uw computer zodat er niets verloren gaat.",
+          advice: "Foto's en filmpjes in WhatsApp nemen vaak veel ruimte in. We kunnen deze veilig overzetten naar de cloud of harde schijf zodat er niets verloren gaat.",
           prefill: "Hoi Maurice, mijn telefoon/tablet geeft aan dat het geheugen vol is of werkt traag. Kun je mij helpen?"
         },
         {
           title: "Apps, WhatsApp of DigiD werkt niet",
-          advice: "Controleer in de Google Play Store of Apple App Store of er een update klaarstaat voor de app. Vaak weigert een app dienst als deze te lang niet is bijgewerkt.",
+          advice: "Controleer in de Play Store of App Store of er een update klaarstaat. Vaak weigert een app dienst als deze te lang niet is bijgewerkt.",
           prefill: "Hoi Maurice, ik kom niet meer in een belangrijke app op mijn telefoon of tablet. Kun jij mij helpen?"
         },
         {
           title: "Nieuwe telefoon of tablet instellen",
-          advice: "Leg uw oude én nieuwe toestel allebei aan de oplader en houd uw e-mailwachtwoord bij de hand. Ik help u graag om al uw foto's, contacten en apps veilig over te zetten!",
+          advice: "Leg uw oude én nieuwe toestel aan de oplader. Ik help u graag om al uw foto's, contacten en apps veilig en zonder stress over te zetten!",
           prefill: "Hoi Maurice, ik heb een nieuwe telefoon/tablet en wil graag hulp bij het instellen en overzetten van mijn gegevens."
         }
       ]
@@ -1270,12 +1358,12 @@
       issues: [
         {
           title: "Printer print niet / staat offline",
-          advice: "Zet zowel de printer als uw computer even helemaal uit en weer aan. Controleer of de printer met hetzelfde wifi-netwerk verbonden is als uw laptop of telefoon.",
-          prefill: "Hoi Maurice, mijn printer wil niet meer printen (geeft offline of een foutmelding aan). Kun je mij helpen?"
+          advice: "Zet zowel de printer als uw computer even uit en weer aan. Controleer of de printer met hetzelfde wifi-netwerk verbonden is als uw computer.",
+          prefill: "Hoi Maurice, mijn printer wil niet meer printen (geeft offline of foutmelding). Kun je mij helpen?"
         },
         {
           title: "E-mail komt niet binnen of verstuurt niet",
-          advice: "Vaak vraagt uw e-mailprogramma opnieuw om uw wachtwoord na een beveiligingsupdate. Ik kan uw mail op al uw apparaten weer netjes voor u synchroniseren.",
+          advice: "Vaak vraagt uw e-mailprogramma opnieuw om verificatie na een update. Ik kan uw mail op al uw apparaten weer netjes voor u instellen.",
           prefill: "Hoi Maurice, mijn e-mail werkt niet goed meer. Kun jij mij helpen om dit weer in orde te maken?"
         }
       ]
@@ -1284,13 +1372,13 @@
       label: "Smart TV & Streaming",
       issues: [
         {
-          title: "TV-apps (zoals NLZIET, NPO, YouTube) haperen",
-          advice: "Haal de stekker van de tv of uw tv-kastje (zoals Google TV of KPN-ontvanger) 10 seconden uit het stopcontact. Daarmee wordt het geheugen van de tv ververst.",
+          title: "TV-apps (zoals NLZIET, NPO) haperen",
+          advice: "Haal de stekker van de tv of uw tv-ontvanger 10 seconden uit het stopcontact. Daarmee wordt het geheugen van de smart tv ververst.",
           prefill: "Hoi Maurice, ik heb hulp nodig met mijn Smart TV of streaming-apps. Kun je een keertje langskomen?"
         },
         {
           title: "Zenders of kastje aansluiten",
-          advice: "Controleer met de 'Source' of 'Input' knop op uw afstandsbediening of de tv op het juiste HDMI-kanaal (bijvoorbeeld HDMI 1 of HDMI 2) staat ingesteld.",
+          advice: "Controleer via de 'Source' of 'Input' knop op uw afstandsbediening of de tv op het juiste HDMI-kanaal staat.",
           prefill: "Hoi Maurice, ik krijg mijn tv of tv-kastje niet goed ingesteld. Kun jij mij hierbij helpen?"
         }
       ]
@@ -1338,7 +1426,6 @@
     updateContactLinks();
   }
 
-  /* 1. Visuele Hulp (Screenshot / Foto) Logica */
   function handleScreenshotUpload(event) {
     const file = event.target.files[0];
     if (!file) return;
@@ -1372,7 +1459,7 @@
     let message = textArea.value.trim() || "Hoi Maurice, ik heb een vraag voor Maurice Techhulp!";
     
     if (hasUploadedPhoto && !message.includes("screenshot/foto")) {
-      message += " (Let op: ik heb ook een foto/screenshot van de foutmelding gemaakt en stuur die direct mee als bijlage).";
+      message += " (Let op: ik heb een foto/screenshot van de foutmelding bijgevoegd).";
     }
 
     const encodedMsg = encodeURIComponent(message);
@@ -1382,7 +1469,6 @@
     document.getElementById('ai-mail-link').href = "https://mail.google.com/mail/?view=cm&fs=1&to=maurice.hollink@gmail.com&su=" + encodedSubject + "&body=" + encodedMsg;
   }
 
-  /* 4. Tips & Trucs uitklapfunctie & koppeling */
   function toggleTip(btn) {
     const content = btn.nextElementSibling;
     const isVisible = content.style.display === 'block';
@@ -1401,7 +1487,7 @@
     updateContactLinks();
   }
 
-  /* 2. Tarieven & Voorrijkosten Rekentool Logica */
+  /* Rekentool Logica */
   const ratePerQuarter = 11.25;
 
   function calculateTotal() {
@@ -1411,14 +1497,12 @@
     const selectedOption = locationSelect.options[locationSelect.selectedIndex];
     const locationName = selectedOption.getAttribute('data-name');
 
-    // Labels updaten
     let timeLabel = quarters + " kwartier (" + (quarters * 15) + " minuten)";
     if (quarters === 4) timeLabel = "4 kwartier (1 uur)";
     if (quarters === 6) timeLabel = "6 kwartier (1,5 uur)";
     if (quarters === 8) timeLabel = "8 kwartier (2 uur)";
     document.getElementById('calc-time-display').textContent = timeLabel;
 
-    // Chips actieve status bijwerken
     document.querySelectorAll('.chip-btn').forEach(btn => {
       btn.classList.remove('active');
       if (parseInt(btn.getAttribute('onclick').replace(/\D/g, ''), 10) === quarters) {
@@ -1435,7 +1519,7 @@
     if (travelCost > 0) {
       travelText = "€ " + travelCost.toFixed(2).replace('.', ',') + " voorrijkosten (" + locationName + ")";
     }
-    document.getElementById('calc-breakdown').textContent = quarters + " kwartier (€ " + workCost.toFixed(2).replace('.', ',') + ") + " + travelText + " (incl. BTW)";
+    document.getElementById('calc-breakdown').textContent = quarters + " kwartier (€ " + workCost.toFixed(2).replace('.', ',') + ") + " + travelText + " (vrijgesteld van btw)";
   }
 
   function setTimeChip(val) {
@@ -1443,7 +1527,7 @@
     calculateTotal();
   }
 
-  /* 3. Direct een Afspraak Prikken Logica */
+  /* Afspraak Logica */
   let selectedSlotTime = "Middag (13:00 - 17:00)";
 
   function selectSlot(slotText, btnElement) {
@@ -1461,7 +1545,6 @@
     if (val) {
       const parts = val.split('-');
       const d = new Date(parts[0], parts[1] - 1, parts[2]);
-      // 2 is Dinsdag (0 = zondag, 1 = maandag, 2 = dinsdag)
       if (d.getDay() === 2) {
         notice.style.display = 'block';
       } else {
@@ -1492,7 +1575,6 @@
     const summaryText = (formattedDate ? formattedDate + " - " : "") + selectedSlotTime + " (" + serviceType + ")";
     document.getElementById('booking-summary-text').textContent = summaryText;
 
-    // Bericht genereren voor WhatsApp en E-mail
     const bookingMsg = "Hoi Maurice, ik wil graag een afspraak maken voor " + serviceType + (formattedDate ? " op " + formattedDate : "") + " in het dagdeel " + selectedSlotTime + ". Schikt dit bij jou?";
     const encodedBooking = encodeURIComponent(bookingMsg);
     const encodedSubject = encodeURIComponent("Afspraakaanvraag Maurice Techhulp");
@@ -1501,11 +1583,9 @@
     document.getElementById('book-mail-btn').href = "https://mail.google.com/mail/?view=cm&fs=1&to=maurice.hollink@gmail.com&su=" + encodedSubject + "&body=" + encodedBooking;
   }
 
-  // Initialisatie bij het laden van de pagina
   window.addEventListener('DOMContentLoaded', () => {
     calculateTotal();
     
-    // Stel datumkiezer standaard in op morgen
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
     const yyyy = tomorrow.getFullYear();
@@ -1520,12 +1600,12 @@
   });
 </script>
 
-<!-- PWA Service Worker Registratie -->
+<!-- PWA Service Worker -->
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js')
-        .then((reg) => { console.log('ServiceWorker gelukt!', reg.scope); })
+        .then((reg) => { console.log('ServiceWorker actief!', reg.scope); })
         .catch((err) => { console.log('ServiceWorker mislukt:', err); });
     });
   }
