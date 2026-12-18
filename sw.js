@@ -1,4 +1,4 @@
-const CACHE_NAME = 'techhulp-v2';
+const CACHE_NAME = 'techhulp-v3';
 const FILES_TO_CACHE = [
   './',
   './index.html',
@@ -37,6 +37,18 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(event.request).then((response) => {
       return response || fetch(event.request);
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if ('focus' in client) return client.focus();
+      }
+      if (clients.openWindow) return clients.openWindow('./');
     })
   );
 });
