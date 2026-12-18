@@ -1,7 +1,7 @@
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open('techhulp-store').then((cache) => {
-      return cache.addAll(['./index.html', './maurice.jpg', './werkplek.jpg']);
+      return cache.addAll(['./index.html', './maurice.jpg']);
     })
   );
 });
