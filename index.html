@@ -1296,7 +1296,14 @@
         <div class="contact-grid">
             <a href="tel:0620300908" style="background-color: var(--primary); color: white;">Bel Maurice direct</a>
             <a href="https://mail.google.com/mail/?view=cm&fs=1&to=maurice.hollink@gmail.com&su=Vraag%20over%20Maurice%20Techhulp" target="_blank" style="border: 2px solid var(--primary); color: var(--primary); background: white;">Stuur een E-mail</a>
-        </div>          
+        </div>
+
+        <div style="margin-top: 18px;">
+            <button type="button" id="btn-meldingen" onclick="vraagMeldingenAan()" class="ai-action-btn" style="background: #222222; color: #ffffff; width: 100%;">
+                🔔 Meldingen inschakelen &amp; testen
+            </button>
+            <p id="melding-status" style="margin: 8px 0 0 0; font-size: 0.9em; color: #555555;"></p>
+        </div>
     </div>
 
 </div>
@@ -1618,6 +1625,30 @@
 
     document.getElementById('book-wa-btn').href = "https://wa.me/31620300908?text=" + encodedBooking;
     document.getElementById('book-mail-btn').href = "https://mail.google.com/mail/?view=cm&fs=1&to=maurice.hollink@gmail.com&su=" + encodedSubject + "&body=" + encodedBooking;
+  }
+
+  async function vraagMeldingenAan() {
+    const statusEl = document.getElementById('melding-status');
+    if (!('Notification' in window)) {
+      if (statusEl) statusEl.textContent = 'Deze browser ondersteunt geen meldingen.';
+      return;
+    }
+
+    const permission = await Notification.requestPermission();
+    if (permission === 'granted') {
+      if (statusEl) statusEl.textContent = 'Meldingen staan aan op dit apparaat.';
+      if ('serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.ready;
+        reg.showNotification('Maurice Techhulp', {
+          body: 'Meldingen zijn actief op dit apparaat.',
+          icon: './icon-192.png'
+        });
+      }
+    } else if (permission === 'denied') {
+      if (statusEl) statusEl.textContent = 'Meldingen zijn geblokkeerd in de browser- of Android-instellingen.';
+    } else {
+      if (statusEl) statusEl.textContent = 'Toestemming nog niet gegeven.';
+    }
   }
 
   window.addEventListener('DOMContentLoaded', () => {
